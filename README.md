@@ -1,0 +1,84 @@
+# 众筷监 (wechop)
+
+## 技术栈
+- React 全家桶
+    - React 组件开发
+        组件的封装
+        第三方组件库
+        受控组件和非受控组件
+        hooks编程 自定义hooks
+    - React-Router-DOM
+        SPA(单页应用)
+        路由守卫
+        懒加载
+    - Zustand
+- mock 接口
+- axios 请求拦截和代理
+- jwt 登录
+- module css
+- vite 配置
+- 性能优化
+    防抖节流
+    usecallback useMemo...
+- LLM
+    - chat
+    - 生图
+    - 语音
+    - coze 工作流 调用
+    - 流式输出
+- 移动端适配
+    rem
+- 单例模式 设计模式的理解
+- git提交
+
+## 项目的架构
+- mock
+- src
+    - components
+    - api
+    - store
+    - pages
+    - llm
+    - hooks
+    - utils
+
+## 开发前的准备
+- 安装的包
+    react-router-dom
+    zustand
+    axios
+    react-vant  UI组件库
+    @react-vant/icons 图标库
+    lib-flexible    移动端适配
+    mockjs  生成随机数据
+    mitt    跨组件通信
+    react-transition-group 过渡动画
+    开发期间的依赖
+    postcss-pxtorem 自动转换rem
+    vite-plugin-mock
+    jwt
+- vite 配置
+    - alias
+    - mock
+    - .env.local
+    llm apiKey
+    - user-scalable=no
+    - css 预处理
+        index.css reset
+        App.css 全局通用样式
+        module.css 模块化样式
+    - 移动端适配 rem
+        用相对单位rem
+        不同设备要体验一致
+        不同尺寸手机 等比例缩放
+- lib-flexible
+    阿里开源
+    设置html fontSize = window innerWidth / 10
+
+## 功能模块
+- UI 组件库
+    - react-vant 第三方组件库
+- 配置路由及懒加载
+    - 懒加载
+## 项目亮点和难点
+
