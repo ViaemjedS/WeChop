@@ -14,7 +14,7 @@ export default [
             const randomData = Mock.mock({
                 title: '@ctitle'
             })
-            console.log(randomData)
+            // console.log(randomData)
             list.push(`${randomData.title}${keyword}`)
         }
         return {

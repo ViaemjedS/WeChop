@@ -16,7 +16,9 @@ export default defineConfig({
   ],
   resolve: {
     alias: {
-      '@': path.resolve(__dirname, 'src')
+      '@': path.resolve(__dirname, 'src'),
+      'imgs': path.resolve(__dirname, 'public/imgs') // 添加图片目录别名
+      
     }
   },
   css: {

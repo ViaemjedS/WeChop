@@ -24,9 +24,9 @@ import {
 // 菜单栏配置
 const tabs = [
     { icon: <WapHomeO/>, title: '首页', path: '/home'},
-    { icon: <EyeO/>, title: '筷圈', path: '/Moments'},
-    { icon: <ChatO/>, title: 'AI助手', path: '/Chat'},
-    { icon: <InfoO/>, title: '通知', path: '/Notification'},
+    { icon: <EyeO/>, title: '筷圈', path: '/moments'},
+    { icon: <ChatO/>, title: 'AI助手', path: '/chat'},
+    { icon: <InfoO/>, title: '通知', path: '/notification'},
     { icon: <UserO/>, title: '我的账户', path: '/account'},
 ]
 

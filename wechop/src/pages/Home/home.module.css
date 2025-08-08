@@ -1,0 +1,70 @@
+.mobile-top-nav-wrapper {
+    background-image: none;
+    position: static;
+}
+
+.top-nav-wrapper {
+    position: absolute;
+    height: 40px;
+    background-color: #fff;
+    width: 100%;
+    align-items: center;
+    background-image: linear-gradient(180deg, #fff, #f6f6f6);
+    margin-top: 40px; 
+}
+
+.city-select-content {
+    display: inline-block;
+    color: #111;
+    position: relative;
+    flex-grow: 0;
+    vertical-align: top;
+    padding-right: 20px;
+    font-size: 14px;
+    margin-left: 20px;
+    font-weight: 500;
+}
+
+.header-wrapper {
+    justify-content: center;
+    align-items: center;
+    position: fixed;
+    top: 0;
+    z-index: 99;
+    width: 100%;
+    background-color: #fff;
+    flex-shrink: 0;
+    flex-grow: 0;
+}
+.header-wrapper-content {
+    height: 40px;
+    display: flex;
+    flex-shrink: 0;
+    flex-grow: 0;
+    align-items: center;
+    width: 100%;
+    position: relative;
+    transition: all .3s cubic-bezier(.4,0,.2,1);
+}
+.mobile-wechop-log-pic {
+    height: 32px;
+    width: 91px;
+    margin-left: 34px;
+    flex-shrink: 0;
+    flex-grow: 0;
+}
+img {
+    max-width: 100%;
+    display: block;
+}
+.search-bar {
+    display: inline-block;
+    overflow: hidden;
+    border: none;
+    position: relative;
+    flex-grow: 1;
+    height: 30px; 
+    line-height: 30px; 
+    border-radius: 29px;
+    margin-left: 20px;
+}

@@ -5,6 +5,7 @@ import {
 import useTitle from '@/hooks/useTitle'
 import { useNavigate } from 'react-router-dom'
 import SearchBox from '@/components/SearchBox'
+import styles from './home.module.css'
 const Home = () => {
     const navigate = useNavigate()
     const searchContainerRef = useRef(null)
@@ -35,12 +36,22 @@ const Home = () => {
     // 空的handleQuery函数，因为我们不需要在输入时执行任何操作
     const handleQuery = () => {}
     return (
-        <div style={{ padding: '16px' }}>
-            {/* 添加一个容器，并设置ref属性 */}
-            <div ref={searchContainerRef} style={{ cursor: 'pointer' }}>
-                <SearchBox handleQuery={handleQuery} />
+        <div>
+            <div className={`flex flex-col ${styles['header-wrapper']}`}>
+                <div className={styles['header-wrapper-content']}>
+                    <img className={styles['mobile-wechop-log-pic']} src='imgs/众筷监.png' alt="众筷监"/>
+                </div>
             </div>
-            <h1>Home</h1>
+            <div className={`flex ${styles['top-nav-wrapper']} ${styles['mobile-top-nav-wrapper']}`}>
+                <div className="city-select-content">
+                    <div className={styles['city-select-text']}>上海</div>
+                    <div className={styles['city-select-drop']}></div>
+                </div>
+                {/* 添加一个容器，并设置ref属性 */}
+                <div ref={searchContainerRef} className={styles['search-bar']} style={{ cursor: 'pointer' }}>
+                    <SearchBox handleQuery={handleQuery} page="home" /> {/* 指定page为home */}
+                </div>
+            </div>
         </div>
     )
 }

@@ -12,28 +12,58 @@ import {
 } from '@react-vant/icons'
 import styles from './search.module.css'
 import debounce from '@/utils';
+import { useNavigate } from 'react-router-dom';
 const SearchBox = (props) => {
-    const [query, setQuery] = useState("");
-    const { handleQuery} = props;
+    // 从props接收query参数，默认为空字符串
+    const { handleQuery, page = 'home', onSearch, query = '' } = props;
+    // 使用useState初始化，并将props中的query作为初始值
+    const [internalQuery, setInternalQuery] = useState(query);
     const queryRef = useRef(null);
+    const navigate = useNavigate();
+
+    // 添加useEffect监听外部query变化，确保内外状态同步
+    useEffect(() => {
+        setInternalQuery(query);
+        // 如果传入了新的query，也更新输入框的值
+        if (queryRef.current) {
+            queryRef.current.value = query;
+        }
+    }, [query]);
+
     const handleChange = (e) => {
         let val = e.currentTarget.value;
-        setQuery(val);
+        setInternalQuery(val);
     }
+
     const clearQuery = () => {
-        setQuery("");
+        setInternalQuery("");
         queryRef.current.value = "";
         queryRef.current.focus();
     }
 
+    // 修改其他使用query的地方为internalQuery
     const handleQueryDebounce = useMemo(() => {
         return debounce(handleQuery, 300);
     }, [])
 
-    const displayStyle = query?{display: 'block'}:{display:'none'};
+    const displayStyle = internalQuery?{display: 'block'}:{display:'none'};
     useEffect(() => {
-        handleQueryDebounce(query);
-    }, [query])
+        handleQueryDebounce(internalQuery);
+    }, [internalQuery])
+
+    // 处理回车键
+    const handleKeyDown = (e) => {
+        if (e.key === 'Enter' && internalQuery.trim()) {
+            onSearch?.(internalQuery);
+        }
+    };
+
+    // 处理搜索按钮点击
+    const handleSearchClick = () => {
+        if (internalQuery.trim()) {
+            onSearch?.(internalQuery);
+        }
+    };
 
     // 添加组件挂载时自动聚焦的逻辑
     useEffect(() => {
@@ -54,10 +84,11 @@ const SearchBox = (props) => {
             queryRef.current.focus();
         }
     }
-
     return (
-        <div className={styles.wrapper} onClick={handleFocus}>
-            <ArrowLeft onClick={() => history.go(-1)} style={{ color: '#666' }} />
+        <div className={`${styles.wrapper} 
+        ${page==='home'?styles['wrapper-home']:styles['wrapper-search']}`} 
+        onClick={handleFocus}>
+            <ArrowLeft onClick={() => navigate(-1)} style={{ color: '#666' }} />
             <Search className={styles.searchIcon} />
             <input 
                 type="text"
@@ -65,7 +96,9 @@ const SearchBox = (props) => {
                 placeholder='搜索店铺/美食'
                 ref={queryRef}
                 onChange={handleChange}
-                onClick={handleFocus} // 确保点击输入框时也强制聚焦
+                onClick={handleFocus} 
+                onKeyDown={handleKeyDown} 
+                value={internalQuery} // 绑定输入框的值到internalQuery
             />
             <div 
                 className={styles.clearButton}
@@ -73,6 +106,10 @@ const SearchBox = (props) => {
                 style={displayStyle}
             >
                 <Close size={20} color="#666" />
+            </div>
+            {/* 添加搜索按钮 */}
+            <div className={styles.searchButton} onClick={handleSearchClick}>
+                <span className={styles.searchText}>搜索</span>
             </div>
         </div>
     )

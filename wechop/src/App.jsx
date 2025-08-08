@@ -1,4 +1,4 @@
-import { useState } from 'react'
+
 import './App.css'
 import { 
   Suspense,
@@ -21,17 +21,8 @@ const Notification = lazy(() => import('@/pages/Notification'))
 const Account = lazy(() => import('@/pages/Account'))
 const Search = lazy(() => import('@/pages/Search'))
 function App() {
-
   return (
-    <>
-      <Suspense fallback={"loading..."}>
-        <TransitionGroup>
-          <CSSTransition
-            key={location.pathname}
-            timeout={600}
-            classNames="page-transition"
-            unmountOnExit
-          >
+    <>      
           <Routes>
             {/* 主布局 */}
             <Route element={<MainLayout/>}>
@@ -47,9 +38,6 @@ function App() {
             <Route path="/search" element={<Search/>}/>
           </Route>
           </Routes>  
-        </CSSTransition>
-        </TransitionGroup>
-      </Suspense> 
     </>
   )
 }
