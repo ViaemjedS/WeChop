@@ -1,3 +1,8 @@
+.container {
+    position: relative;
+    width: 100%;
+}
+
 .mobile-top-nav-wrapper {
     background-image: none;
     position: static;
@@ -68,3 +73,16 @@ img {
     border-radius: 29px;
     margin-left: 20px;
 }
+
+.carousel-wrapper {
+    margin-top: 5px;
+    top: 80px; 
+    padding: 0 var(--spacing-md); 
+    width: 100%;
+    box-sizing: border-box;
+    position: absolute;
+    z-index: 1; 
+}
+
+
+

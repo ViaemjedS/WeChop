@@ -1,0 +1,70 @@
+.hot {
+    margin: var(--spacing-md); 
+    padding: var(--spacing-base);
+    background-color: var(--color-bg-primary);
+    border-radius: var(--radius-md);
+}
+
+.hot h1 {
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text-primary);
+    margin: 0;
+}
+
+.item-list {
+    margin-top: var(--spacing-sm);
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+}
+
+.hot-item {
+    font-size: var(--font-size-base);
+    padding: var(--spacing-base) var(--spacing-lg);
+    cursor: pointer;
+    transition: background-color var(--transition-base) var(--ease-in-out);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-radius: var(--radius-sm);
+}
+
+.hot-item:hover {
+    background-color: var(--color-bg-secondary);
+}
+
+.hot-item .article-title {
+    flex: 1;
+    margin-right: var(--spacing-sm);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--color-text-primary);
+}
+
+.hot-item .article-hot {
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+}
+
+.hot-item .article-hot .hot-icon {
+    font-size: var(--font-size-base);
+    margin-right: var(--spacing-xs);
+    color: var(--color-primary-light);
+}
+
+.hot-item .article-hot .hot-number {
+    font-size: var(--font-size-lg);
+    color: var(--color-text-primary);
+    font-weight: var(--font-weight-medium);
+}
+
+.hot-item .hot-text {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+    margin-left: var(--spacing-xs);
+    line-height: var(--line-height-tight);
+}
+

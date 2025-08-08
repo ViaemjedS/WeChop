@@ -6,6 +6,7 @@ import useTitle from '@/hooks/useTitle'
 import { useNavigate } from 'react-router-dom'
 import SearchBox from '@/components/SearchBox'
 import styles from './home.module.css'
+import Carousel from '@/components/Carousel'
 const Home = () => {
     const navigate = useNavigate()
     const searchContainerRef = useRef(null)
@@ -22,17 +23,14 @@ const Home = () => {
             }
             searchContainerRef.current.addEventListener('click', handleClick)
 
-            // 组件卸载时移除事件监听器
             return () => {
-                // 添加检查确保searchContainerRef.current不为null
                 if (searchContainerRef.current) {
                     searchContainerRef.current.removeEventListener('click', handleClick)
                 }
             }
         }
-        // 如果searchContainerRef.current为null，返回空的清理函数
         return () => {}
-    }, [navigate])
+    }, [navigate]); // 添加 navigate 到依赖项数组
     // 空的handleQuery函数，因为我们不需要在输入时执行任何操作
     const handleQuery = () => {}
     return (
@@ -51,6 +49,9 @@ const Home = () => {
                 <div ref={searchContainerRef} className={styles['search-bar']} style={{ cursor: 'pointer' }}>
                     <SearchBox handleQuery={handleQuery} page="home" /> {/* 指定page为home */}
                 </div>
+            </div>
+            <div className={styles['carousel-wrapper']}>
+                <Carousel />
             </div>
         </div>
     )

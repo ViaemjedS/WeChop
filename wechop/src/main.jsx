@@ -1,4 +1,6 @@
 import { createRoot } from 'react-dom/client'
+import './styles/variables.css'
+import './styles/common.css'
 import './index.css'
 import 'lib-flexible' // 移动端适配
 import App from './App.jsx'

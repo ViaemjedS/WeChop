@@ -26,4 +26,8 @@ export default defineConfig({
       config: true, // 启用PostCSS配置
     },
   },
+  server: {
+    port: 5173,
+    host: true
+  }
 })
