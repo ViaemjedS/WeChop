@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import styles from "./home.module.css";
 import useTitle from "@/hooks/useTitle";
 import { useShopStore } from "@/store/useShopStore"; 
+import { useUserStore } from "@/store/useUserStore";
 const SelectedProvince = lazy(() => import('@/components/SelectedProvince'));
 const SearchBox = lazy(() => import('@/components/SearchBox'));
 const Carousel = lazy(() => import('@/components/Carousel'));
@@ -11,10 +12,14 @@ const Home = () => {
   const navigate = useNavigate();
   const searchContainerRef = useRef(null);
   const { resetWaterfall, fetchMore } = useShopStore();
+  const { isLogin, user } = useUserStore();
   useEffect(() => {
     useTitle("众筷监");
   }, []);
-
+  
+  useEffect(() => {
+    useUserStore.getState().initUser();
+  }, []);
   // 在组件挂载后，为搜索框容器添加点击事件监听器
   useEffect(() => {
     if (searchContainerRef.current) {
@@ -57,12 +62,24 @@ const Home = () => {
             alt="众人用筷，共同监督"
           />
           <div className={styles.login}>
-            <span
-              className={styles["login-button"]}
-              onClick={() => navigate("/account")}
-            >
-              登录
-            </span>
+            {isLogin ? (
+              // 登录成功：显示头像
+              <img
+                className={styles["avatar"]}
+                src={user?.avatar || "imgs/默认头像.png"}
+                alt="用户头像"
+                style={{ cursor: "pointer", width: "36px", height: "36px", borderRadius: "50%" }}
+                onClick={() => navigate("/account")}
+              />
+            ) : (
+              // 未登录：显示登录按钮
+              <span
+                className={styles["login-button"]}
+                onClick={() => navigate("/account")}
+              >
+                登录
+              </span>
+            )}
           </div>
         </div>
       </div>

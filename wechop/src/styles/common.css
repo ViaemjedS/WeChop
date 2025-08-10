@@ -1,272 +1,275 @@
 /* 通用布局样式 */
 .flex {
-    display: flex;
-  }
-  
-  .flex-col {
-    flex-direction: column;
-  }
-  
-  .flex-1 {
-    flex: 1;
-  }
-  
-  .items-center {
-    align-items: center;
-  }
-  
-  .justify-center {
-    justify-content: center;
-  }
-  
-  .justify-between {
-    justify-content: space-between;
-  }
-  
-  /* 通用尺寸样式 */
-  .h-screen {
-    height: 100vh;
-  }
-  
-  .h-full {
-    height: 100%;
-  }
-  
-  .w-full {
-    width: 100%;
-  }
-  
-  /* 通用定位样式 */
-  .fixed {
-    position: fixed;
-  }
-  
-  .absolute {
-    position: absolute;
-  }
-  
-  .relative {
-    position: relative;
-  }
-  
-  /* 通用间距样式 */
-  .p-0 {
-    padding: 0;
-  }
-  
-  .p-2 {
-    padding: 8px;
-  }
-  
-  .p-4 {
-    padding: 16px;
-  }
-  
-  .m-0 {
-    margin: 0;
-  }
-  
-  .m-2 {
-    margin: 8px;
-  }
-  
-  .m-4 {
-    margin: 16px;
-  }
-  
-  .mt-2 {
-    margin-top: 8px;
-  }
-  
-  .mt-4 {
-    margin-top: 16px;
-  }
-  
-  .mb-2 {
-    margin-bottom: 8px;
-  }
-  
-  .mb-4 {
-    margin-bottom: 16px;
-  }
-  
-  .ml-2 {
-    margin-left: 8px;
-  }
-  
-  .ml-4 {
-    margin-left: 16px;
-  }
-  
-  .mr-2 {
-    margin-right: 8px;
-  }
-  
-  .mr-4 {
-    margin-right: 16px;
-  }
-  
-  /* 通用文本样式 */
-  .text-center {
-    text-align: center;
-  }
-  
-  .text-left {
-    text-align: left;
-  }
-  
-  .text-right {
-    text-align: right;
-  }
-  
-  .font-normal {
-    font-weight: 400;
-  }
-  
-  .font-medium {
-    font-weight: 500;
-  }
-  
-  .font-semibold {
-    font-weight: 600;
-  }
-  
-  .font-bold {
-    font-weight: 700;
-  }
-  
-  /* 通用颜色样式 */
-  .text-primary {
-    color: #333;
-  }
-  
-  .text-secondary {
-    color: #666;
-  }
-  
-  .text-muted {
-    color: #999;
-  }
-  
-  .bg-white {
-    background-color: #fff;
-  }
-  
-  .bg-gray-50 {
-    background-color: #f9fafb;
-  }
-  
-  .bg-gray-100 {
-    background-color: #f3f4f6;
-  }
-  
-  /* 通用边框样式 */
-  .border {
-    border: 1px solid #e5e7eb;
-  }
-  
-  .border-none {
-    border: none;
-  }
-  
-  .rounded {
-    border-radius: 4px;
-  }
-  
-  .rounded-md {
-    border-radius: 6px;
-  }
-  
-  .rounded-lg {
-    border-radius: 8px;
-  }
-  
-  .rounded-xl {
-    border-radius: 12px;
-  }
-  
-  .rounded-full {
-    border-radius: 9999px;
-  }
-  
-  /* 通用阴影样式 */
-  .shadow-sm {
-    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
-  }
-  
-  .shadow {
-    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
-  }
-  
-  .shadow-md {
-    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-  }
-  
-  .shadow-lg {
-    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
-  }
-  
-  /* 通用过渡效果 */
-  .transition {
-    transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;
-    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
-    transition-duration: 150ms;
-  }
-  
-  .transition-all {
-    transition-property: all;
-    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
-    transition-duration: 150ms;
-  }
-  
-  /* 通用光标样式 */
-  .cursor-pointer {
-    cursor: pointer;
-  }
-  
-  /* 通用溢出处理 */
-  .overflow-hidden {
-    overflow: hidden;
-  }
-  
-  .overflow-auto {
-    overflow: auto;
-  }
-  
-  /* 通用文本溢出处理 */
-  .truncate {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-  
-  /* 通用z-index */
-  .z-10 {
-    z-index: 10;
-  }
-  
-  .z-50 {
-    z-index: 50;
-  }
-  
-  .z-100 {
-    z-index: 100;
-  }
-  
-  .z-999 {
-    z-index: 999;
-  }
-  
-  .z-9999 {
-    z-index: 9999;
-  }
-  
-  /* 固定加载样式 */
-  .fixed-loading {
-    position: fixed;
-    top: 50px;
-    left: 50%;
-    transform: translateX(-50%);
-    z-index: 9999;
-  }
-  
+  display: flex;
+}
+
+.flex-col {
+  flex-direction: column;
+}
+
+.flex-1 {
+  flex: 1;
+}
+
+.items-center {
+  align-items: center;
+}
+
+.justify-center {
+  justify-content: center;
+}
+
+.justify-between {
+  justify-content: space-between;
+}
+
+/* 通用尺寸样式 */
+.h-screen {
+  height: 100vh;
+}
+
+.h-full {
+  height: 100%;
+}
+
+.w-full {
+  width: 100%;
+}
+
+/* 通用定位样式 */
+.fixed {
+  position: fixed;
+}
+
+.absolute {
+  position: absolute;
+}
+
+.relative {
+  position: relative;
+}
+
+/* 通用间距样式 */
+.p-0 {
+  padding: 0;
+}
+
+.p-2 {
+  padding: 8px;
+}
+
+.p-4 {
+  padding: 16px;
+}
+
+.m-0 {
+  margin: 0;
+}
+
+.m-2 {
+  margin: 8px;
+}
+
+.m-4 {
+  margin: 16px;
+}
+
+.mt-2 {
+  margin-top: 8px;
+}
+
+.mt-4 {
+  margin-top: 16px;
+}
+
+.mb-2 {
+  margin-bottom: 8px;
+}
+
+.mb-4 {
+  margin-bottom: 16px;
+}
+
+.ml-2 {
+  margin-left: 8px;
+}
+
+.ml-4 {
+  margin-left: 16px;
+}
+
+.mr-2 {
+  margin-right: 8px;
+}
+
+.mr-4 {
+  margin-right: 16px;
+}
+
+/* 通用文本样式 */
+.text-center {
+  text-align: center;
+}
+
+.text-left {
+  text-align: left;
+}
+
+.text-right {
+  text-align: right;
+}
+
+.font-normal {
+  font-weight: 400;
+}
+
+.font-medium {
+  font-weight: 500;
+}
+
+.font-semibold {
+  font-weight: 600;
+}
+
+.font-bold {
+  font-weight: 700;
+}
+
+/* 通用颜色样式 */
+.text-primary {
+  color: #333;
+}
+
+.text-secondary {
+  color: #666;
+}
+
+.text-muted {
+  color: #999;
+}
+
+.bg-white {
+  background-color: #fff;
+}
+
+.bg-gray-50 {
+  background-color: #f9fafb;
+}
+
+.bg-gray-100 {
+  background-color: #f3f4f6;
+}
+
+/* 通用边框样式 */
+.border {
+  border: 1px solid #e5e7eb;
+}
+
+.border-none {
+  border: none;
+}
+
+.rounded {
+  border-radius: 4px;
+}
+
+.rounded-md {
+  border-radius: 6px;
+}
+
+.rounded-lg {
+  border-radius: 8px;
+}
+
+.rounded-xl {
+  border-radius: 12px;
+}
+
+.rounded-full {
+  border-radius: 9999px;
+}
+
+/* 通用阴影样式 */
+.shadow-sm {
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+}
+
+.shadow {
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+}
+
+.shadow-md {
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1),
+    0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+.shadow-lg {
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1),
+    0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+/* 通用过渡效果 */
+.transition {
+  transition-property: color, background-color, border-color,
+    text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter,
+    backdrop-filter;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+
+.transition-all {
+  transition-property: all;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+
+/* 通用光标样式 */
+.cursor-pointer {
+  cursor: pointer;
+}
+
+/* 通用溢出处理 */
+.overflow-hidden {
+  overflow: hidden;
+}
+
+.overflow-auto {
+  overflow: auto;
+}
+
+/* 通用文本溢出处理 */
+.truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 通用z-index */
+.z-10 {
+  z-index: 10;
+}
+
+.z-50 {
+  z-index: 50;
+}
+
+.z-100 {
+  z-index: 100;
+}
+
+.z-999 {
+  z-index: 999;
+}
+
+.z-9999 {
+  z-index: 9999;
+}
+
+/* 固定加载样式 */
+.fixed-loading {
+  position: fixed;
+  top: 50px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9999;
+}

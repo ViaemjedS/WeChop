@@ -1,0 +1,91 @@
+/* 容器样式 */
+.container {
+  padding: var(--spacing-md);
+  background-color: var(--color-bg-page);
+  min-height: calc(100vh - 50px); /* 减去底部导航栏高度 */
+}
+
+.user {
+  display: flex; /* 启用弹性布局 */
+  align-items: center; /* 垂直居中 */
+  padding: var(--spacing-md);
+  background-color: var(--color-bg-primary);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  margin-bottom: var(--spacing-md);
+}
+
+.user img {
+  width: 64px;
+  height: 64px;
+  transition: transform var(--transition-base) var(--ease-in-out);
+}
+
+.user img:hover {
+  transform: scale(1.05); /* 悬停缩放效果 */
+}
+
+.content {
+    flex: 1; /* 占满剩余空间 */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    margin-left: 5px;
+}
+
+.nickname {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+  margin-bottom: var(--spacing-xs);
+}
+
+.level {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  margin-bottom: var(--spacing-xs);
+}
+
+.slogan {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+  max-width: 200px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.logoutButton {
+  width: 100%;
+  background-color: #e76776; /* 红色背景 */
+  color: white; /* 白色文字 */
+  border: none;
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-md);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-medium);
+  margin-top: var(--spacing-lg);
+  cursor: pointer;
+  transition: background-color var(--transition-base);
+}
+
+.logoutButton:hover,.logoutButton:active {
+  background-color: #d4081e; /* 悬停时加深颜色 */
+}
+
+
+/* 响应式调整 */
+@media (max-width: 375px) {
+  .container {
+    padding: var(--spacing-sm);
+  }
+
+  .nickname {
+    font-size: var(--font-size-base);
+  }
+
+  .slogan {
+    max-width: 150px;
+  }
+}
+

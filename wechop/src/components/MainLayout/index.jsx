@@ -38,8 +38,10 @@ const MainLayout = () => {
         const index = tabs.findIndex(
             tab => location.pathname.startsWith(tab.path)
         );
-        setActive(index);
-    }, [])
+        if (index !== -1) {
+            setActive(index); 
+        }
+    }, [location])
     return (
         <div 
             className="flex flex-col h-screen"
