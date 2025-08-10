@@ -1,7 +1,7 @@
 import { Swiper } from 'react-vant';
 import styles from './carousel.module.css'
 import { images } from './data/images';
-
+import { memo } from 'react';
 const Carousel = () => {
     return (
         <div className={styles.swiper}>
@@ -28,4 +28,4 @@ const Carousel = () => {
     );
 }
 
-export default Carousel 
+export default memo(Carousel) 

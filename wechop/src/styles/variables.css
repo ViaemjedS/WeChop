@@ -64,6 +64,7 @@
     --radius-lg: 12px;
     --radius-xl: 16px;
     --radius-full: 9999px;
+    --radius-cl: 50%;
     
     /* 过渡时间 */
     --transition-fast: 150ms;

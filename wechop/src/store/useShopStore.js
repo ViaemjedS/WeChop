@@ -9,7 +9,7 @@ export const useShopStore = create((set,get) => ({
         if (get().loading) return;
         set({loading:true});
         const res = await getImages(get().page);
-        const newImages = res.data;
+        const newImages = Array.isArray(res.data) ? res.data : [];
         set((state) => ({
             images: [...state.images, ...newImages],
             page: state.page + 1,

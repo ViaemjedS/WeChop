@@ -25,6 +25,7 @@ const ImageCard = (props) => {
                 data-src={url} 
                 className={styles.img} 
                 height={{height: `${height}px`}}
+                alt={name || "店铺图片"}
             />
             <div className={styles['card-container']}>
                 <div className={styles.shopname}>

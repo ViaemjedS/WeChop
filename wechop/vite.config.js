@@ -12,7 +12,18 @@ export default defineConfig({
     viteMockServe({
       mockPath: 'mock',
       localEnabled: true,
-    })
+    }),
+    {
+      name: 'fix-js-content-type',
+      configureServer(server) {
+        server.middlewares.use((req, res, next) => {
+          if (req.url.endsWith('.js')) {
+            res.setHeader('Content-Type', 'application/javascript')
+          }
+          next()
+        })
+      }
+    }
   ],
   resolve: {
     alias: {
@@ -29,5 +40,8 @@ export default defineConfig({
   server: {
     port: 5173,
     host: true,
+    headers: {
+      'X-Content-Type-Options': 'nosniff',
+    },
   }
 })

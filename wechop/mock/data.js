@@ -1,4 +1,7 @@
 import Mock from 'mockjs';
+import jsonwebtoken from 'jsonwebtoken'
+const {sign} = jsonwebtoken;
+const secret = '!&123doddefhh';
 
 const getImages = (page, pageSize=10) => {
     return Array.from({length:pageSize}, (_, i) => ({
@@ -64,5 +67,36 @@ export default [
             data: getImages(page)
         }
     }
-}
+},
+{
+    url: '/api/login',
+    method: 'post',
+    timeout: 2000, 
+    response: (req, res) => {
+        const {username, password} = req.body;
+        if (username !== 'admin' || password !== '123456') {
+            return {
+                code: 1,
+                message: '账号或密码错误'
+            }
+        }
+
+        const token = sign({
+            user: {
+                id: "001",
+                username: "admin"
+            }
+        }, secret, {
+            expiresIn: '86400' //过期时间
+        })
+        // console.log(token, '——————');
+        return {
+            token,
+            data: {
+                id: "001",
+                username: "admin"
+            }
+        }
+    }
+},
 ]

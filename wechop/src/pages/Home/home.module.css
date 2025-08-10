@@ -40,19 +40,64 @@
     align-items: center;
     width: 100%;
     position: relative;
+    justify-content: space-between; 
     transition: all .3s cubic-bezier(.4,0,.2,1);
 }
 .mobile-wechop-log-pic {
     height: 32px;
     width: 91px;
-    margin-left: 34px;
+    margin-left: 5px;
     flex-shrink: 0;
     flex-grow: 0;
 }
+.mobile-wechop-log-text {
+    height: 32px;
+    width: 182px;
+    margin-left: 5px;
+    flex-shrink: 0;
+    flex-grow: 0;
+}
+
+.login {
+    margin-right: 6px;
+     
+}
+
+.login-button {
+    font-size: var(--font-size-sm);
+    color: white; 
+    background-color: #e7e3e3; 
+    padding: 4px 12px;
+    cursor: pointer;
+    border-radius: var(--radius-cl);
+    transition: all var(--transition-base); 
+    border: none; 
+    outline: none; 
+    width: 36px; 
+    height: 36px;
+    
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.login-button:hover {
+    background-color: #a4a4a4; 
+    transform: translateY(-1px); 
+    box-shadow: var(--shadow-sm); 
+}
+
+.login-button:active {
+    background-color: #a4a4a4; 
+    transform: translateY(0); 
+    box-shadow: none; 
+}
+
 img {
     max-width: 100%;
     display: block;
 }
+
 .search-bar {
     display: inline-block;
     overflow: hidden;
@@ -76,7 +121,7 @@ img {
 }
 
 .waterfall {
-    
+    width: 100%;
 }
 
 

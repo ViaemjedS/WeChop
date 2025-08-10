@@ -19,24 +19,33 @@ const Chat = lazy(() => import('@/pages/Chat'))
 const Notification = lazy(() => import('@/pages/Notification'))
 const Account = lazy(() => import('@/pages/Account'))
 const Search = lazy(() => import('@/pages/Search'))
+const Login = lazy(() => import('@/pages/Login'))
+const RequireAuth = lazy(() => import('./components/RequireAuth'))
 function App() {
   return (
     <>      
-          <Routes>
-            {/* 主布局 */}
-            <Route element={<MainLayout/>}>
-              <Route path='/' element={<Navigate to="/home"/>}></Route>
-              <Route path='/home' element={<Home/>}></Route>
-              <Route path='/moments' element={<Moments/>}></Route>
-              <Route path='/chat' element={<Chat/>}></Route>
-              <Route path='/notification' element={<Notification/>}></Route>
-              <Route path='/account' element={<Account/>}></Route>
-            </Route> 
 
-            <Route element={<BlankLayout/>}>
-            <Route path="/search" element={<Search/>}/>
-          </Route>
-          </Routes>  
+      <Suspense fallback={<div>Loading</div>}>
+        <Routes>
+          {/* 主布局 */}
+          <Route element={<MainLayout/>}>
+            <Route path='/' element={<Navigate to="/home"/>}></Route>
+            <Route path='/home' element={<Home/>}></Route>
+            <Route path='/moments' element={<Moments/>}></Route>
+            <Route path='/chat' element={<Chat/>}></Route>
+            <Route path='/notification' element={<Notification/>}></Route>
+            <Route path='/account' element={
+              <RequireAuth>
+                <Account/>
+              </RequireAuth>
+            }></Route>
+          </Route> 
+          <Route element={<BlankLayout/>}>
+          <Route path="/search" element={<Search/>}/>
+          <Route path='/login' element={<Login />}/>
+        </Route>
+        </Routes>  
+      </Suspense>
     </>
   )
 }

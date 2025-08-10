@@ -1,13 +1,12 @@
-import { useEffect, useRef } from "react";
+import { lazy, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import styles from "./home.module.css";
-
-import SelectedProvince from "@/components/SelectedProvince";
 import useTitle from "@/hooks/useTitle";
-import SearchBox from "@/components/SearchBox";
-import Carousel from "@/components/Carousel";
-import WaterFall from "@/components/WaterFall";
 import { useShopStore } from "@/store/useShopStore"; 
+const SelectedProvince = lazy(() => import('@/components/SelectedProvince'));
+const SearchBox = lazy(() => import('@/components/SearchBox'));
+const Carousel = lazy(() => import('@/components/Carousel'));
+const WaterFall = lazy(() => import('@/components/WaterFall'));
 const Home = () => {
   const navigate = useNavigate();
   const searchContainerRef = useRef(null);
@@ -52,6 +51,19 @@ const Home = () => {
             src="imgs/众筷监.png"
             alt="众筷监"
           />
+          <img
+            className={styles["mobile-wechop-log-text"]}
+            src="imgs/logo-text.png"
+            alt="众人用筷，共同监督"
+          />
+          <div className={styles.login}>
+            <span
+              className={styles["login-button"]}
+              onClick={() => navigate("/account")}
+            >
+              登录
+            </span>
+          </div>
         </div>
       </div>
       <div
@@ -67,7 +79,7 @@ const Home = () => {
           className={styles["search-bar"]}
           style={{ cursor: "pointer" }}
         >
-          <SearchBox handleQuery={handleQuery} page="home" />{" "}
+          <SearchBox handleQuery={handleQuery} page="home" />
           {/* 指定page为home */}
         </div>
       </div>
