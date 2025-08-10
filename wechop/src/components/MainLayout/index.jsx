@@ -49,12 +49,16 @@ const MainLayout = () => {
                 <Outlet />
             </div>
             {/* Tabbar */}
-            <Tabbar value={active} onChange={
-                (key) => { 
-                    setActive(key);
-                    navigate(tabs[key].path);
+            <Tabbar 
+                value={active} 
+                onChange={
+                    (key) => { 
+                        setActive(key);
+                        navigate(tabs[key].path);
+                    }
                 }
-            }>
+                style={{zIndex: 100}}
+            >
                 {tabs.map((tab,index) => (
                     <Tabbar.Item 
                         key={index}

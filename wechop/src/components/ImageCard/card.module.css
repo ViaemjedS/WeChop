@@ -1,0 +1,62 @@
+.card {
+    width: 100%;
+    margin: 1%;
+    background-color: var(--color-bg-primary);
+    overflow: hidden;
+    border-radius: var(--radius-xl);
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 5px;
+}
+
+.img {
+    width: 100%;
+    height: auto;
+    max-height: calc(100% - 80px);
+    flex-grow: 1;
+    object-fit: cover;
+}
+
+.card-container {
+    padding: 8px 12px;
+    background-color: var(--color-bg-primary);
+    height: 80px;
+    z-index: var(--z-dropdown);
+}
+
+.shopname {
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+    margin-bottom: 6px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.rate {
+    display: flex;
+    align-items: center;
+    position: relative;
+    height: 20px;
+    margin-bottom: 6px;
+}
+
+.rate .rate-text {
+    font-size: var(--font-size-sm);
+    color: #999cf8; /* 这个颜色在variables.css中没有定义，保留原样 */
+    font-weight: var(--font-weight-medium);
+    margin-right: var(--spacing-xs);
+}
+
+.rate-content {
+    right: 0;
+    bottom: 0;
+    font-size: var(--font-size-xs);
+    color: var(--color-text-muted);
+    margin-top: 2px;
+}
+
+.rate-content .rate-content__nums {
+    margin-left: var(--spacing-xs);
+}
+

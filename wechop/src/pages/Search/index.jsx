@@ -1,13 +1,13 @@
-import { useState, useEffect, useRef} from 'react';
+import { useState, useEffect, useRef, lazy} from 'react';
 import useTitle from '@/hooks/useTitle';
-import SearchBox from '@/components/SearchBox';
-import SearchList from '@/components/SearchList';
-import HotRecommendations from '@/components/HotRecommendations';
-import SearchHistory from '@/components/SearchHistory';
 import useSearchStore from '@/store/useSearchStore';
 import { getHotList } from '@/api/search';
 import styles from './search.module.css';
 
+const SearchBox = lazy(() => import('@/components/SearchBox'))
+const SearchList = lazy(() => import('@/components/SearchList'))
+const HotRecommendations = lazy(() => import('@/components/HotRecommendations'))
+const SearchHistory = lazy(() => import('@/components/SearchHistory'))
 const Search = () => {
   const [query, setQuery] = useState('');
   const longPressTimerRef = useRef(null);

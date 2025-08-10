@@ -1,4 +1,4 @@
-import { Swiper, Image } from 'react-vant';
+import { Swiper } from 'react-vant';
 import styles from './carousel.module.css'
 import { images } from './data/images';
 
@@ -6,7 +6,7 @@ const Carousel = () => {
     return (
         <div className={styles.swiper}>
             <Swiper
-                autoplay={3000}
+                autoplay={5000}
                 showIndicators={true}
                 indicatorColor="rgba(255, 255, 255, 0.5)"
                 indicatorActiveColor="var(--color-bg-primary)"

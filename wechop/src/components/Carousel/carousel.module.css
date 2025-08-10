@@ -28,19 +28,18 @@
 }
 
 /* 指示器样式 */
-.swiper :global(.rv-swiper__indicators) {
+.swiper :global(.rv-swiper__indicator) {
     bottom: var(--spacing-md);
 }
 
-.swiper :global(.rv-swiper__indicator) {
+.swiper :global(.rv-indicator__dot) {
     width: var(--spacing-sm);
     height: var(--spacing-sm);
     border-radius: var(--radius-full);
-    background-color: rgba(255, 255, 255, 0.5);
     transition: all var(--transition-base) var(--ease-in-out);
 }
 
-.swiper :global(.rv-swiper__indicator--active) {
+.swiper :global(.rv-indicator__dot--active) {
     background-color: var(--color-bg-primary);
     transform: scale(1.2);
 }
