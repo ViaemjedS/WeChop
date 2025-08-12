@@ -36,6 +36,7 @@ const Account = () => {
       const newAvatar = await generateAvatar(text);
     } else if (e.type === 2) {
       // 图片上传
+      
     }
   };
 

@@ -8,7 +8,13 @@ import {
 
 export const useUserStore = create(set => ({
     user: null,
-    isLogin: !!localStorage.getItem('token'), // 初始化时检查token
+    isLogin: !!localStorage.getItem('token'),
+    userInfo: {
+        nickname: "admin",
+        level: "2",
+        slogan: "食品安全，用户放心",
+        avatar: "/imgs/默认头像.png",
+    },
 
     login: async({username="", password=""}) => {
         try {
@@ -17,21 +23,38 @@ export const useUserStore = create(set => ({
             localStorage.setItem('token', token);
             set({
                 user,
-                isLogin: true
+                isLogin: true,
+                userInfo: {
+                    ...user,
+                    avatar: user.avatar || "/imgs/默认头像.png"
+                }
             });
         } catch (error) {
-            // 抛出错误让组件处理
             throw new Error(error.message || '登录失败');
         }
     },
     logout: () => {
-        localStorage.removeItem('token');// 移除token
+        localStorage.removeItem('token');
         set({
-            user: null, 
+            user: null,
             isLogin: false,
+            userInfo: {
+                nickname: "admin",
+                level: "2",
+                slogan: "食品安全，用户放心",
+                avatar: "/imgs/默认头像.png",
+            }
         })
     },
-    // 初始化用户状态
+    // 更新用户头像
+    updateAvatar: (newAvatar) => {
+        set(state => ({
+            userInfo: {
+                ...state.userInfo,
+                avatar: newAvatar
+            }
+        }))
+    },
     initUser: () => {
         const token = localStorage.getItem('token');
         if (token) {
