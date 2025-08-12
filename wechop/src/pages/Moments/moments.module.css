@@ -278,3 +278,20 @@
     min-width: 56px; /* 在小屏幕上调整按钮宽度 */
   }
 }
+
+
+/* 添加收藏按钮样式 */
+.favorited {
+  color: #ffc107; /* 收藏状态为黄色 */
+}
+
+/* 添加未收藏状态的收藏按钮样式 */
+.favoriteButton {
+  color: white; /* 未收藏状态为白色 */
+}
+
+/* 如果需要更明显的效果，可以添加其他样式 */
+.favorited .icon {
+  transform: scale(1.1);
+  transition: transform 0.2s ease;
+}
