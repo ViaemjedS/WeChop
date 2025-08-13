@@ -30,6 +30,7 @@
     rem
 - 单例模式 设计模式的理解
 - git提交
+- TailwindCSS
 
 ## 项目的架构
 - mock
@@ -41,6 +42,7 @@
     - llm
     - hooks
     - utils
+    - styles
 
 ## 开发前的准备
 - 安装的包
@@ -53,6 +55,8 @@
     mockjs  生成随机数据
     mitt    跨组件通信
     react-transition-group 过渡动画
+    tailwindcss 
+    @vite/tailwindcss
     开发期间的依赖
     postcss-pxtorem 自动转换rem
     vite-plugin-mock
@@ -132,4 +136,5 @@
     - 完成可以分享自己的想法到筷圈  (完成)
     - 给全部，关注，最新，热门，来切换排列方式  (完成)
 - 通知页面
-    - 
+    - 构建页面的基本结构   (完成)
+    
