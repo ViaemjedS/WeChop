@@ -8,7 +8,7 @@ const Chat = () => {
   useEffect(() => {
     useTitle("AI助手");
   }, []);
-  const { user } = useUserStore();
+  const { user, userInfo } = useUserStore();
   const [text, setText] = useState("");
   const [isSending, setIsSending] = useState(false);
   const [messages, setMessages] = useState([
@@ -67,7 +67,7 @@ const Chat = () => {
             <img
               src={
                 msg.role === "user"
-                  ? user?.avatar || "imgs/默认头像.png"
+                  ? userInfo?.avatar || "imgs/默认头像.png"
                   : "imgs/众筷监AI娘.png"
               }
               alt={msg.role === "user" ? "用户头像" : "AI头像"}

@@ -12,7 +12,7 @@ const Home = () => {
   const navigate = useNavigate();
   const searchContainerRef = useRef(null);
   const { resetWaterfall, fetchMore } = useShopStore();
-  const { isLogin, user } = useUserStore();
+  const { isLogin, user, userInfo } = useUserStore();
   useEffect(() => {
     useTitle("众筷监");
   }, []);
@@ -66,7 +66,7 @@ const Home = () => {
               // 登录成功：显示头像
               <img
                 className={styles["avatar"]}
-                src={user?.avatar || "imgs/默认头像.png"}
+                src={userInfo?.avatar || "imgs/默认头像.png"}
                 alt="用户头像"
                 style={{ cursor: "pointer", width: "36px", height: "36px", borderRadius: "50%" }}
                 onClick={() => navigate("/account")}

@@ -20,11 +20,11 @@ const Notification = lazy(() => import('@/pages/Notification'))
 const Account = lazy(() => import('@/pages/Account'))
 const Search = lazy(() => import('@/pages/Search'))
 const Login = lazy(() => import('@/pages/Login'))
+const Generate = lazy(() => import('./pages/Generate'))
 const RequireAuth = lazy(() => import('./components/RequireAuth'))
 function App() {
   return (
     <>      
-
       <Suspense fallback={<div>Loading</div>}>
         <Routes>
           {/* 主布局 */}
@@ -43,6 +43,7 @@ function App() {
           <Route element={<BlankLayout/>}>
           <Route path="/search" element={<Search/>}/>
           <Route path='/login' element={<Login />}/>
+          <Route path="/generate" element={<Generate/>}/>
         </Route>
         </Routes>  
       </Suspense>
